@@ -40,6 +40,38 @@ De data binnen `export default {}` is privé en dus alleen toegankelijk binnen h
 <br>
 
 ## State
+`state` is volgens [Vue School](https://vueschool.io/articles/vuejs-tutorials/deep-dive-into-vue-state-management/) "the state of a certain application is a unique set of data that can be used to recreate how it looks like at a given moment". De `state` van bepaalde data moet anders behandeld worden. Daarom is er onderscheid tussen `local` en `shared` state.
+
+### Local State
+local data wordt gebruikt in components in de `data` property. De waarde van deze data beperkt zich binnen de scope van het component. Een veelgebruikte manier van local storage is het opslaan van de state van onderdelen van de user interface zoals of een dropdown dicht of open is. Zoals hier:
+```js
+<template>
+  <div>
+    <p>
+        Once upone a time... 
+        <button @click="showMore = true">Read more</button>
+    </p>
+    <p v-show="showMore">...in Vueland!</p>
+  </div>
+</template>
+
+<script>
+export default {
+  data () {
+    return {
+      showMore: false
+    }
+  }
+}
+</script>
+```
+Zodra je applicatie uitgebreider begint te worden zal het voor problemen kunnen zorgen als je veel data lokaal blijft opslaan. Er zijn twee grote problemen die ontstaan: `repetition` en `desynchronization`.
+
+**Repetition** is het opnieuw schrijven van dezelfde code. Dit gebeurd als je in een component dezelfde data inlaad als in een ander bestand. Het is niet net en handig om overal dezelfde code blijft herhalen.
+
+**Desynchronization** is dat de staat van iets op verschillende plekken in je applicatie anders is. Dit is een gevolg van repetition. Als meerdere componenten een andere state hebben kunnen er meerdere versies ontstaan van dezelfde data. 
+
+[Bron](https://vueschool.io/articles/vuejs-tutorials/deep-dive-into-vue-state-management/)
 
 <br>
 
