@@ -83,10 +83,12 @@ Een lifecycle wordt automatisch uitgevoerd door je framework. Het gevolg van een
 4. `Mounted`: Hier wordt het component of een andere component in het project functioneel en kan deze nu worden gebruikt. De gegevens worden in de template gepast, het DOM-element is vervangen door element met data en kan hier nu worden gemanipuleerd, het element property is nu beschikbaar voor gebruik.
 Dit is de standaardlocatie voor elk project dat met de Vue CLI is gemaakt, omdat het mounting al is uitgevoerd in het bestand main.js.  
 
-5. `Before update`: 
-6. `Updated`
-7. `Before destroy`
-8. `Destroyed`
+5. `Before update`: Deze hook begint wanneer er aanpassingen gedaan worden aan de data die invloed hebben op de DOM. Deze stage wordt vaak gebruikt om event listeners te verwijderen voordat de data aangepast wordt.
+6. `Updated`: Deze hook wordt uitgevoerd nadat de DOM is geüpdate. 
+7. `Before destroy`: Tijdens deze hook zijn alle functionaliteiten van een prop nog beschikbaar. Deze fase wordt gebruikt om resource management te regelen en variabelen te verwijderen. 
+8. `Destroyed`: Dit is de laatste fase van de Vue lifecycle. Hier zijn alle child elementen van Vue instances verwijderd. Dingen zoals listeners zijn niet meer beschikbaar.
+
+(Bron)[https://blog.logrocket.com/introduction-to-vue-lifecycle-hooks/]
 <br>
 
 ## Reactive
