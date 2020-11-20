@@ -75,8 +75,18 @@ Zodra je applicatie uitgebreider begint te worden zal het voor problemen kunnen 
 
 <br>
 
-## Life cycle
+## Lifecycle
+Een lifecycle wordt automatisch uitgevoerd door je framework. Het gevolg van een lifecycle is dat data gecontroleerd wordt op veranderingen en als dit het geval is dan worden de veranderingen opnieuw gerenderd in de user interface. Deze lifecycle hooks bestaan uit 8 methods: 
+1. `Before create`: Deze lifecycle hook wordt uitgevoerd voordat een Vue pagina is initialized.
+2. `Created`: Nadat de Vue instance is initialized wordt deze hook uitgevoerd. Dingen zoals computed properties, watchers, events, data properties and manipulations zijn begonnen. Echter is de Vue pagina nog niet `mounted`. De DOM kan nog niet gemanipuleerd worden.
+3. `Before mount`: Zoals de naam zegt wordt deze hook vlak voordat de DOM mounted is. De DOM kan dus nog steeds niet gemanipuleerd worden, element property is nog niet beschikbaar. 
+4. `Mounted`: Hier wordt het component of een andere component in het project functioneel en kan deze nu worden gebruikt. De gegevens worden in de template gepast, het DOM-element is vervangen door element met data en kan hier nu worden gemanipuleerd, het element property is nu beschikbaar voor gebruik.
+Dit is de standaardlocatie voor elk project dat met de Vue CLI is gemaakt, omdat het mounting al is uitgevoerd in het bestand main.js.  
 
+5. `Before update`: 
+6. `Updated`
+7. `Before destroy`
+8. `Destroyed`
 <br>
 
 ## Reactive
