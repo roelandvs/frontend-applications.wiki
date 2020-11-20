@@ -71,7 +71,7 @@ Zodra je applicatie uitgebreider begint te worden zal het voor problemen kunnen 
 
 **Desynchronization** is dat de staat van iets op verschillende plekken in je applicatie anders is. Dit is een gevolg van repetition. Als meerdere componenten een andere state hebben kunnen er meerdere versies ontstaan van dezelfde data. 
 
-[Bron](https://vueschool.io/articles/vuejs-tutorials/deep-dive-into-vue-state-management/)
+(Bron)[https://vueschool.io/articles/vuejs-tutorials/deep-dive-into-vue-state-management/]
 
 <br>
 
@@ -88,7 +88,8 @@ Dit is de standaardlocatie voor elk project dat met de Vue CLI is gemaakt, omdat
 7. `Before destroy`: Tijdens deze hook zijn alle functionaliteiten van een prop nog beschikbaar. Deze fase wordt gebruikt om resource management te regelen en variabelen te verwijderen. 
 8. `Destroyed`: Dit is de laatste fase van de Vue lifecycle. Hier zijn alle child elementen van Vue instances verwijderd. Dingen zoals listeners zijn niet meer beschikbaar.
 
-(Bron)[https://blog.logrocket.com/introduction-to-vue-lifecycle-hooks/]
+[Bron](https://blog.logrocket.com/introduction-to-vue-lifecycle-hooks/)
+
 <br>
 
 ## Reactive
@@ -116,8 +117,32 @@ Als je deze data en props binnen een method zou willen gebruiken hoef je niet `t
 <br>
 
 ## Methods
+In `methods` plaats je de functies van de event listeners. Als je dus in het `<template>` deel eventlisteners plaatst op elementen, dan staat de functie in methods zoals bij deze code:
+```js
+var vm = new Vue({
+  el: '#example',
+  data: {
+    name: 'Vue.js'
+  },
+  // define methods under the `methods` object
+  methods: {
+    greet: function (event) {
+      // `this` inside methods point to the Vue instance
+      alert('Hello ' + this.name + '!')
+      // `event` is the native DOM event
+      alert(event.target.tagName)
+    }
+  }
+})
+// you can invoke methods in JavaScript too
+vm.greet() // -> 'Hello Vue.js!'
+```
+[Bron](https://v1.vuejs.org/guide/events.html)
 
 <br>
 
 ## Suspense
+`Suspense` is een speciaal component dat een fallback rendered totdat een conditie waar is. Zo kun je met async ingeladen data iets tonen ipv niks totdat het ingeladen is. De async functies staan meestal binnen de `setup()` functie
+
+[Bron](https://vueschool.io/articles/vuejs-tutorials/suspense-new-feature-in-vue-3/)
 
