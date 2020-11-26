@@ -4,4 +4,4 @@
 * **[Gebruikt framework]()**
 
 ## Onderzoek
-* **[Framework begrippen]()**
+* **[Framework begrippen](https://github.com/roelandvs/frontend-applications/wiki/Begrippen-onderzoek)**
