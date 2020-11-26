@@ -1,6 +1,6 @@
 ## Proces
 * **[Opbouw project]()**
-* **[Gebruikte data](https://github.com/roelandvs/frontend-data/wiki/Gebruikte-Data)**
+* **[Gebruikte data](https://github.com/roelandvs/frontend-applications/wiki/Gebruikte-Data)**
 * **[Gebruikt framework]()**
 
 ## Onderzoek
