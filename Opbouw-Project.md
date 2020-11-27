@@ -1,5 +1,5 @@
 ## Data volgorde
-In mijn `components` folder staat de pagina `Artikel.vue`. Dit is de pagina waar het artikel opgebouwd wordt, de `Graph.vue` component wordt ingeladen en de functies van de `dataFiltering.js` wordt ingeladen, om de data te filteren. Deze data wordt vervolgens doorgegeven aan Graph.vue zodat die de visualisatie in D3 kan maken en updaten. 
+In mijn `components` folder staat de pagina `Artikel.vue`. Dit is de pagina waar het artikel wordt opgebouwd, de `Graph.vue` component wordt ingeladen en de functies van de `dataFiltering.js` wordt ingeladen, om de data te filteren. Deze data wordt vervolgens doorgegeven aan Graph.vue zodat die de visualisatie in D3 kan maken en updaten. 
 
 ### Data binnenkrijgen
 Eerst worden de functies geïmporteerd om de data in de juiste vorm te krijgen. Deze functies fetchen en filteren de data van API's:
@@ -18,6 +18,7 @@ import {
 ```
 
 Deze functies worden in `setup()` aangeroepen, om vervolgens de variabele data een waarde te kunnen geven:
+([Hier](https://github.com/roelandvs/frontend-applications/blob/main/src/utils/dataFiltering.js) kun je de filter functies bekijken.
 ```js
 setup() {
 let data = ref([]);
