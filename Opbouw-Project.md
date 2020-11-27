@@ -2,7 +2,7 @@
 In mijn `components` folder staat de pagina `Artikel.vue`. Dit is de pagina waar het artikel opgebouwd wordt, de `Graph.vue` component wordt ingeladen en de functies van de `dataFiltering.js` wordt ingeladen, om de data te filteren. Deze data wordt vervolgens doorgegeven aan Graph.vue zodat die de visualisatie in D3 kan maken en updaten. 
 
 ### Data binnenkrijgen
-Eerst worden de functies geïnporteert om de data in de juiste vorm te krijgen:
+Eerst worden de functies geïmporteerd om de data in de juiste vorm te krijgen. Deze functies fetchen en filteren de data van API's:
 ```js
 import { 
   getData,
@@ -51,7 +51,7 @@ In de `<template>` krijgt de component `Graph.vue` de data mee om er een visuali
 </template>
 ```
 
-## Data gebruiken
+### Data gebruiken
 
 In de component `Graph.vue` wordt data als `prop` ingeladen. Deze prop is echter niet gelijk te gebruiken. De data prop heeft namelijk niet gelijk een waarde. Het duurt even voordat de correcte data aan de prop gekoppeld wordt. 
 ```js
@@ -63,6 +63,7 @@ Daarom heb ik prop in de `update()` functie staan die de `data` prop update zodr
 ```js
 updated() {
     let data = this.data;
+}
 ```
 Helaas bestaat mijn data uit twee datasets (twee arrays), en in `update()` moet wel de juiste dataset gebruikt worden. Daarom wordt de waarde van data bepaald op basis van welke de interactie vanuit HTML. In HTML kan je door op een button te klikken de waarde van `currentColumn` bepalen. De waarde van `currentColumn` geeft aan welke dataset gebruikt moet worden in de `update()` functie:
 ```js
@@ -70,5 +71,7 @@ updated() {
   let column = this.currentColumn;
   // Selects which dataset is being used
   let data = column === 'Steden' ? this.data[0] : this.data[1]
+}
 ```
+Meer informatie over hoe de datavisualisatie vervolgens update is te vinden [hier](https://github.com/roelandvs/frontend-data/wiki/Update-Pattern-D3)
 
