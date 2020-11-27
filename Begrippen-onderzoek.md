@@ -112,10 +112,6 @@ Als je deze data en props binnen een method zou willen gebruiken hoef je niet `t
 
 <br>
 
-## Hooks
-
-<br>
-
 ## Methods
 In `methods` plaats je de functies van de event listeners. Als je dus in het `<template>` deel eventlisteners plaatst op elementen, dan staat de functie in methods zoals bij deze code:
 ```js
