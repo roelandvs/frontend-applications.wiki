@@ -18,6 +18,7 @@ import {
 ```
 
 Deze functies worden in `setup()` aangeroepen, om vervolgens de variabele data een waarde te kunnen geven:
+
 ([Hier](https://github.com/roelandvs/frontend-applications/blob/main/src/utils/dataFiltering.js) kun je de filter functies bekijken.
 ```js
 setup() {
